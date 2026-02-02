@@ -23,13 +23,13 @@ TIME_ARG="${1:-$(date +%H:%M)}"
 # Sweet messages untuk pacar tersayang (WITA time, +1 jam dari server WIB)
 case "$TIME_ARG" in
     "08:30")
-        MESSAGE="Good morning sayang 🌅 Tolong bangunin aku ya, jangan sampe telat please. Love you! 💕"
+        MESSAGE="Sayanggg, tolong bangunin aku ya please 🥺 Jangan sampe telat bangunnya, nanti aku susah bangun lagi. Makasih sayang, love you so much! 🤍💕✨"
         ;;
     "08:50")
-        MESSAGE="Sayang please bangunin aku 🥺 Jangan lupa ya, makasih sayang! 🤍"
+        MESSAGE="Sayang please bangunin aku dong pleaseee 🙏 Ini udah mau jam 10 WITA, takut telat. Please ya sayang, makasihh! 🫶💗"
         ;;
     "09:00")
-        MESSAGE "Sayanggg bangunin aku donggg ini udah maging please 🙏 Love you so much! 💗✨"
+        MESSAGE="Sayanggg please tolong bangunin aku, ini udah jam 10 pagi please 🥺 Jangan biarin aku telat, kasian sayang. Love you the most! 💕✨🤍"
         ;;
     *)
         MESSAGE="Bangunin aku please! ($TIME_ARG)"
