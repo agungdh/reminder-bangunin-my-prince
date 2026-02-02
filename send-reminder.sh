@@ -32,7 +32,7 @@ case "$TIME_ARG" in
         MESSAGE="Sayang please tolong bangunin aku ini udah jam 10 please 🥺 jangan dibiarin telat dong please ya love you 💕"
         ;;
     *)
-        MESSAGE="Bangunin aku please! ($TIME_ARG)"
+        MESSAGE="Anak Tiktok $TIME_ARG"
         ;;
 esac
 
