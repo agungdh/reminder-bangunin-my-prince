@@ -20,8 +20,21 @@ LOG_FILE="$SCRIPT_DIR/logs/reminder-$(date +%Y%m%d).log"
 # Get time argument or use current time
 TIME_ARG="${1:-$(date +%H:%M)}"
 
-# Create message
-MESSAGE="Bangunin aku please! ($TIME_ARG)"
+# Sweet messages untuk pacar tersayang
+case "$TIME_ARG" in
+    "08:30")
+        MESSAGE="Sayang, tolong bangunin aku ya jam 8:30 please love you"
+        ;;
+    "08:50")
+        MESSAGE="Sayang, bangunin aku dong please, jangan lupa ya"
+        ;;
+    "09:00")
+        MESSAGE="Sayang please bangunin aku, ini udah jam 9 pagi loh, love you!"
+        ;;
+    *)
+        MESSAGE="Bangunin aku please! ($TIME_ARG)"
+        ;;
+esac
 
 # Log function
 log() {
