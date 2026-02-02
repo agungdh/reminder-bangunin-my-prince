@@ -34,7 +34,7 @@ log "Msg: $MESSAGE"
 
 # Step 1: Mark chat as read (biar gak kedetek bot)
 CHAT_ID_ONLY="${WAHA_CHATS%@*}"
-curl -s -X POST "$WAHA_URL/api/chats/$CHAT_ID_ONLY/read?session=default" \
+curl -s -X POST "$WAHA_URL/api/default/chats/$CHAT_ID_ONLY/messages/read" \
   -H "Content-Type: application/json" \
   -H "X-Api-Key: $WAHA_API_KEY" > /dev/null 2>&1
 
