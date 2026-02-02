@@ -4,6 +4,6 @@
 # To install: crontab -l > /tmp/current_cron && cat crontab.txt >> /tmp/current_cron && crontab /tmp/current_cron
 # Or edit manually: crontab -e
 
-30 9 * * 1-5 /home/agungdh/repo/reminder-bangunin-my-prince/send-reminder.sh "09:30" >> /home/agungdh/repo/reminder-bangunin-my-prince/logs/reminder-$(date +\%Y\%m\%d).log 2>&1
-50 9 * * 1-5 /home/agungdh/repo/reminder-bangunin-my-prince/send-reminder.sh "09:50" >> /home/agungdh/repo/reminder-bangunin-my-prince/logs/reminder-$(date +\%Y\%m\%d).log 2>&1
-0 10 * * 1-5 /home/agungdh/repo/reminder-bangunin-my-prince/send-reminder.sh "10:00" >> /home/agungdh/repo/reminder-bangunin-my-prince/logs/reminder-$(date +\%Y\%m\%d).log 2>&1
+30 9 * * 1-5 /home/agungdh/repo/reminder-bangunin-my-prince/send-reminder.sh "09:30"
+50 9 * * 1-5 /home/agungdh/repo/reminder-bangunin-my-prince/send-reminder.sh "09:50"
+0 10 * * 1-5 /home/agungdh/repo/reminder-bangunin-my-prince/send-reminder.sh "10:00"
