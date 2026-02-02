@@ -11,6 +11,9 @@ else
     exit 1
 fi
 
+# Create logs directory if not exists
+mkdir -p "$SCRIPT_DIR/logs"
+
 # Get time argument or use current time
 TIME_ARG="${1:-$(date +%H:%M)}"
 
