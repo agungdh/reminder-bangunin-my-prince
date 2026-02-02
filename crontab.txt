@@ -1,5 +1,6 @@
 # Crontab entries for Reminder Bangunin
-# Run Monday-Friday at 8:30, 8:50, and 9:00 WIB
+# Server WIB, pacar WITA (+1 jam)
+# Run Monday-Friday at 8:30, 8:50, 9:00 WIB (= 9:30, 9:50, 10:00 WITA)
 #
 # To install: crontab -l > /tmp/current_cron && cat crontab.txt >> /tmp/current_cron && crontab /tmp/current_cron
 # Or edit manually: crontab -e
