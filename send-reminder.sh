@@ -20,7 +20,7 @@ LOG_FILE="$SCRIPT_DIR/logs/reminder-$(date +%Y%m%d).log"
 # Get time argument or use current time
 TIME_ARG="${1:-$(date +%H:%M)}"
 
-# Create message (tanpa emoji biar gak bikin JSON error)
+# Create message
 MESSAGE="Bangunin aku please! ($TIME_ARG)"
 
 # Log function
@@ -28,31 +28,40 @@ log() {
     echo "[$(date '+%Y-%m-%d %H:%M:%S')] $1" | tee -a "$LOG_FILE"
 }
 
-log "=== REMINDER SENDING ==="
+log "=== REMINDER START ==="
 log "To: $WAHA_CHATS"
 log "Msg: $MESSAGE"
 
-# Step 1: Mark chat as read (biar gak kedetek bot)
+# Step 1: Mark chat as read
 CHAT_ID_ONLY="${WAHA_CHATS%@*}"
-curl -s -X POST "$WAHA_URL/api/default/chats/$CHAT_ID_ONLY/messages/read" \
+READ_RESP=$(curl -s -w "\n%{http_code}" -X POST "$WAHA_URL/api/default/chats/$CHAT_ID_ONLY/messages/read" \
   -H "Content-Type: application/json" \
-  -H "X-Api-Key: $WAHA_API_KEY" > /dev/null 2>&1
+  -H "X-Api-Key: $WAHA_API_KEY")
+READ_STATUS=$(echo "$READ_RESP" | tail -n1)
+READ_BODY=$(echo "$READ_RESP" | head -n-1)
+log "Read: HTTP $READ_STATUS | $READ_BODY"
 
 sleep 1
 
-# Step 2: Send message (dengan JSON escaping yang benar)
-RESPONSE=$(curl -s -w "\n%{http_code}" -X POST "$WAHA_URL/api/sendText" \
+# Step 2: Send message
+JSON="{\"chatId\":\"$WAHA_CHATS\",\"message\":\"$MESSAGE\",\"session\":\"default\"}"
+log "JSON: $JSON"
+
+SEND_RESP=$(curl -s -w "\n%{http_code}" -X POST "$WAHA_URL/api/sendText" \
   -H "Content-Type: application/json" \
   -H "X-Api-Key: $WAHA_API_KEY" \
-  -d "{\"chatId\":\"$WAHA_CHATS\",\"message\":\"$MESSAGE\",\"session\":\"default\"}")
+  -d "$JSON")
 
-HTTP_STATUS=$(echo "$RESPONSE" | tail -n1)
+SEND_STATUS=$(echo "$SEND_RESP" | tail -n1)
+SEND_BODY=$(echo "$SEND_RESP" | head -n-1)
 
-if [ "$HTTP_STATUS" = "200" ] || [ "$HTTP_STATUS" = "201" ]; then
-    log "SUCCESS: Message sent at $TIME_ARG"
+log "Send: HTTP $SEND_STATUS"
+log "Response: $SEND_BODY"
+
+if [ "$SEND_STATUS" = "200" ] || [ "$SEND_STATUS" = "201" ]; then
+    log "SUCCESS at $TIME_ARG"
     exit 0
 else
-    log "ERROR: HTTP $HTTP_STATUS"
-    echo "$RESPONSE" | head -n-1 | tee -a "$LOG_FILE"
+    log "ERROR: HTTP $SEND_STATUS"
     exit 1
 fi
