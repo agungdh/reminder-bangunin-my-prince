@@ -44,7 +44,7 @@ log "Read: HTTP $READ_STATUS | $READ_BODY"
 sleep 1
 
 # Step 2: Send message
-JSON="{\"chatId\":\"$WAHA_CHATS\",\"message\":\"$MESSAGE\",\"session\":\"default\"}"
+JSON="{\"chatId\":\"$WAHA_CHATS\",\"text\":\"$MESSAGE\",\"session\":\"default\"}"
 log "JSON: $JSON"
 
 SEND_RESP=$(curl -s -w "\n%{http_code}" -X POST "$WAHA_URL/api/sendText" \
